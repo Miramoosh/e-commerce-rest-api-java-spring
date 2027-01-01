@@ -9,5 +9,6 @@ WORKDIR /app
 RUN useradd --system --create-home spring
 COPY --from=build /workspace/target/ecommerce-api-1.0.0.jar app.jar
 USER spring
-EXPOSE 8080
+EXPOSE 8080 10000
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+
