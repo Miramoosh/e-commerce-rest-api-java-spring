@@ -16,6 +16,7 @@ spring:
     console:
       enabled: false
 server:
+  port: ${PORT:8080}
   error:
     include-message: never
     include-stacktrace: never
@@ -37,3 +38,4 @@ app:
     email: ${BOOTSTRAP_ADMIN_EMAIL:}
     password: ${BOOTSTRAP_ADMIN_PASSWORD:}
   seed-demo-products: ${SEED_DEMO_PRODUCTS:true}
+
