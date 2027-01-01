@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: e-commerce-rest-api-java-spring
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:InitialRAMPercentage=10.0 -XX:MaxRAMPercentage=50.0 -XX:MaxMetaspaceSize=128m"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        value: admin@example.com
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true
+
