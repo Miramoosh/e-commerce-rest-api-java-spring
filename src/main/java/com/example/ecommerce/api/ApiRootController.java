@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ApiRootController {
 
-	@GetMapping("/")
+	@GetMapping("/api")
 	public Map<String, Object> info() {
 		return Map.of(
 			"service", "e-commerce-rest-api-java-spring",

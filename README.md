@@ -9,11 +9,11 @@ A Java 21 and Spring Boot REST API for a small online store. It includes statele
 - Role based access control: public catalog, customer cart and orders, admin product and order operations.
 - Product search and pagination, with admin create, update, and soft-delete operations.
 - Per-customer cart, stock validation at checkout, and order line snapshots.
-- Admin order status transitions: `PLACED` â†’ `PROCESSING` â†’ `SHIPPED` â†’ `DELIVERED`; `PLACED` and `PROCESSING` orders can also be cancelled.
+- Admin order status transitions: `PLACED` → `PROCESSING` → `SHIPPED` → `DELIVERED`; `PLACED` and `PROCESSING` orders can also be cancelled.
 - Bean validation and JSON Problem Details error responses.
 - H2 in-memory database by default; PostgreSQL support and Docker Compose for local use.
 - Health endpoint at `/actuator/health`.
-- Public API overview at `/`.
+- A responsive storefront at `/` and public API overview at `/api`.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ The default profile uses an in-memory H2 database and seeds three example produc
 mvn spring-boot:run
 ```
 
-The API is available at `http://localhost:8080`. The H2 database is reset whenever the application restarts.
+The storefront is available at `http://localhost:8080`; the API overview is at `http://localhost:8080/api`. The H2 database is reset whenever the application restarts.
 
 To enable an admin account, set both bootstrap values before starting the app. Public registration always creates a `CUSTOMER`; clients cannot choose their own role.
 
@@ -153,4 +153,3 @@ Admin status request:
 - The application stores order item names, SKUs, and prices as snapshots, so later product edits do not change past orders.
 - Checkout validates stock and reduces inventory in the same database transaction.
 - The project uses Hibernate schema update for a convenient demo setup. Use managed database migrations before production deployment.
-
