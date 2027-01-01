@@ -13,6 +13,7 @@ A Java 21 and Spring Boot REST API for a small online store. It includes statele
 - Bean validation and JSON Problem Details error responses.
 - H2 in-memory database by default; PostgreSQL support and Docker Compose for local use.
 - Health endpoint at `/actuator/health`.
+- Public API overview at `/`.
 
 ## Requirements
 

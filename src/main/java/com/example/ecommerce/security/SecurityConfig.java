@@ -51,7 +51,7 @@ public class SecurityConfig {
 			.cors(Customizer.withDefaults())
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/api/auth/**", "/actuator/health", "/error").permitAll()
+				.requestMatchers("/", "/api/auth/**", "/actuator/health", "/error").permitAll()
 				.requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
 				.requestMatchers("/api/admin/**").hasRole("ADMIN")
 				.anyRequest().authenticated())
