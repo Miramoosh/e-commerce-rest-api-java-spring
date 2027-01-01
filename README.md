@@ -62,6 +62,12 @@ docker compose up --build
 
 On PowerShell, set the same environment variables with `$env:NAME = "value"`. The API listens on port `8080`, and PostgreSQL data persists in the `postgres-data` volume.
 
+## Free demo deployment
+
+The repository includes a Render Blueprint in `render.yaml`. Connect the GitHub repository in Render and deploy the Blueprint using the Free web service plan. Render generates the JWT signing key and a bootstrap admin password; the admin email is `admin@example.com`, and the generated password is available in the service's environment settings.
+
+Render's free web service sleeps after 15 minutes without traffic and can take about a minute to wake. This deployment uses the default in-memory H2 database, so demo users, orders, and cart contents are cleared when the service restarts or sleeps. Use PostgreSQL and a persistent hosting plan for data that must survive restarts.
+
 ## Authentication
 
 Register a customer:
